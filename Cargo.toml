@@ -1,0 +1,41 @@
+[package]
+name = "openseat-kiosk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+authors = ["trueseat"]
+description = "Manage FreeKiosk tablets: a small server and an agent-friendly CLI"
+publish = false
+
+[[bin]]
+name = "openseat-kiosk-server"
+path = "src/bin/openseat-kiosk-server.rs"
+
+[[bin]]
+name = "openseat-kiosk"
+path = "src/bin/openseat-kiosk.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "multipart", "query", "tokio"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+getrandom = "0.3"
+qrcode = { version = "0.15", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.9.1", default-features = false, features = ["macros", "migrate", "runtime-tokio", "sqlite"] }
+subtle = "2.6"
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
+ureq = { version = "3.3", default-features = false, features = ["json", "platform-verifier", "rustls-no-provider"] }
+uuid = { version = "1", features = ["v7"] }
+
+[profile.release]
+strip = true

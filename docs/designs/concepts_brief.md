@@ -2,8 +2,9 @@
 
 * **Author:** trueseat
 * **Date:** 2026-12-26
-* **Status:** Working hypothesis, before the Goldfish review. Only the section
-  "From the owner" is decided.
+* **Status:** Superseded on 2026-12-26 by [the server's design](server.md). The
+  owner chose to fork the FreeKiosk app and to build only the server and a
+  CLI. Kept as a record.
 
 ## From the owner
 

@@ -1,0 +1,21 @@
+schema_version = 1
+
+[space]
+name = "kiosk"
+type = "rust"
+title = "OpenSeat Kiosk"
+
+[runtime]
+bin = "openseat-kiosk-server"
+
+[capacity]
+# The data is one SQLite file, so one instance only.
+max_instances = 1
+
+[session]
+# Tablets and the CLI bring keys of their own.
+pass_authorization = true
+
+[access]
+# Tablets cannot sign in to the Hub. The server checks every caller itself.
+visibility = "public"
