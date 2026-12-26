@@ -11,8 +11,8 @@ what each tablet is doing now.
 *   **The CLI** (this repository, Rust): how agents and people use the
     server. JSON answers, clear exit codes, and a built-in guide.
 
-**Status: first version. Tested against a simulated tablet, not yet with a
-real one.**
+**Status: first version. Tested with the app's own code and simulated
+tablets, not yet on a real tablet.**
 
 ## Try it on one machine
 

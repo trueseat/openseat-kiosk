@@ -2,7 +2,10 @@
 
 Read on 2026-12-26 from the source of FreeKiosk 2.2.1-beta.3
 (`src/utils/CloudSyncService.ts`, `CloudCommandService.ts`, `storage.ts`).
-Tried with a simulated tablet, not with a real one.
+On the same day the app's own code for enrolling, heartbeats and commands was
+run against this server, with the Android parts simulated. Enrolling, the
+PIN, settings, commands and removal worked. Screenshots were tried only with
+a tablet of our own making. Nothing was tried on a real tablet.
 
 The tablet always calls the server. Every path ends with `/`. All but the
 first carry `Authorization: Bearer <api_key>`.
