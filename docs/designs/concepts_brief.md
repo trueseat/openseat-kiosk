@@ -31,7 +31,8 @@ Goldfish review has not run yet and will replace or extend them.
 
 1. **A rival already exists.** FreeKiosk is free, MIT licensed, and covers
    most of Fully. Its server is closed for now, with an open release announced
-   for 2027. "A free Fully" is not enough of a reason to build this. "A kiosk
+   for 2027 in one place and undated in another. Its app already accepts
+   another server address. "A free Fully" is not enough of a reason to build this. "A kiosk
    that belongs with the Hub" may be.
 2. **Google can stop easy setup.** A lock that holds needs the app to be
    device owner. Google blocks unapproved apps from that role during QR setup.
@@ -71,8 +72,10 @@ installing other apps, statistics, iOS, and general device management.
 
 None has been rejected by the author yet. These are open:
 
-* **Build nothing:** use FreeKiosk, and write only a server or a Hub
-  integration for it.
+* **Build only the server:** use the FreeKiosk app, which already accepts
+  another server address, and write a compatible server in Rust for the Hub.
+  This avoids the whole Android part. But the app stays React Native and
+  Kotlin, and we would depend on an interface its maker can change.
 * **Use Google's Android Management API:** no app of our own, but Google's
   service controls the devices.
 * **How Rust meets Android:** options R1 to R5 in the research, section 4.

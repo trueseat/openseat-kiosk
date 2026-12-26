@@ -50,7 +50,16 @@ year ([cloud][fk-emm]).
 
 **The hard question.** FreeKiosk is free, MIT licensed and already does most
 of what Fully does. The gap we see today is a management server that an
-organisation can host itself. That gap may close in 2027.
+organisation can host itself. That gap may close: its README says 2027, while
+its roadmap says that no date is set.
+
+**FreeKiosk can already use another server.** Its cloud settings have a server
+address field, and ADB setup has `cloud_url`
+([ADB configuration](https://github.com/RushB-fr/freekiosk/blob/main/docs/adb-configuration.md)).
+No such server is published. The app is MIT licensed, so its source shows what
+the server must answer: plain HTTP calls under `/api/v1/devices/` with a key
+per device in `Authorization: Bearer`. The interface is not documented as
+stable. Nothing was tried.
 
 ## 3. What Android allows
 
