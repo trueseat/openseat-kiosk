@@ -312,6 +312,9 @@ fn a_tablet_enrolls_with_its_settings_and_pin() {
     let code: Value = serde_json::from_str(made["qr_text"].as_str().unwrap()).unwrap();
     assert_eq!(code, json!({ "url": server.url, "token": token }));
     assert!(made.get("warning").is_none());
+    // The app refuses an adb command without a PIN. Ours is not shown.
+    let adb = made["adb"].as_str().unwrap();
+    assert!(adb.contains("--es pin PIN ") && !made.to_string().contains("2468"));
     assert_eq!(server.ok(&["token", "list"])["tokens"][0]["name"], "lobby");
 
     let (status, body) = server.enroll(token);

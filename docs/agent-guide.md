@@ -59,7 +59,9 @@ does one of these on a tablet with the app:
 
 *   scan the QR code in the app (Settings, Advanced, Cloud), or type the
     server's address and the token there;
-*   run the `adb` command of the answer from a computer.
+*   run the `adb` command of the answer from a computer. Put the app's
+    present PIN in place of `PIN`, or any 4 digits if the app is new. It is
+    asked for this command only. It is not the PIN the tablet will have.
 
 Enrolling resets the app's settings. Those given with `--url`, `--set` and
 `--pin-stdin` are then applied. **Always give a PIN.** Without one the

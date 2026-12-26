@@ -346,8 +346,9 @@ fn create_token(
     // What the app's scanner reads: the address and the token.
     let code = json!({ "url": api.server, "token": token }).to_string();
     answer["server"] = api.server.clone().into();
+    // The app takes this only with its present PIN, which is not known here.
     answer["adb"] = format!(
-        "adb shell am start -n com.freekiosk/.MainActivity --es cloud_url {} --es cloud_token {token}",
+        "adb shell am start -n com.freekiosk/.MainActivity --es pin PIN --es cloud_url {} --es cloud_token {token}",
         api.server
     )
     .into();
